@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <title>New Analysis — Resume Analyzer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root, [data-theme="light"] {
+            --bg: #fafafa;
+            --surface: #ffffff;
+            --surface-2: #f4f4f5;
+            --border: #e4e4e7;
+            --border-strong: #d4d4d8;
+            --text: #09090b;
+            --text-muted: #71717a;
+            --text-subtle: #a1a1aa;
+            --btn-primary-bg: #09090b;
+            --btn-primary-text: #ffffff;
+            --btn-primary-hover: #27272a;
+            --ring: rgba(9, 9, 11, 0.08);
+            --success-bg: #ecfdf5;
+            --success-text: #065f46;
+            --success-border: #a7f3d0;
+        }
+
+        [data-theme="dark"] {
+            --bg: #09090b;
+            --surface: #111113;
+            --surface-2: #18181b;
+            --border: #27272a;
+            --border-strong: #3f3f46;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --text-subtle: #71717a;
+            --btn-primary-bg: #fafafa;
+            --btn-primary-text: #09090b;
+            --btn-primary-hover: #e4e4e7;
+            --ring: rgba(250, 250, 250, 0.12);
+            --success-bg: rgba(16, 185, 129, 0.1);
+            --success-text: #6ee7b7;
+            --success-border: rgba(16, 185, 129, 0.25);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .app-header {
+            height: 56px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-inner {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.92rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-mark {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--text);
+            color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .nav-tabs-clean {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-item-link {
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: color 0.15s, background 0.15s;
+        }
+
+        .nav-item-link:hover {
+            color: var(--text);
+            background: var(--surface-2);
+        }
+
+        .nav-item-link.active {
+            color: var(--text);
+            background: var(--surface-2);
+        }
+
+        .icon-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.15s;
+        }
+
+        .icon-btn:hover {
+            color: var(--text);
+            border-color: var(--border-strong);
+            background: var(--surface-2);
+        }
+
+        .user-tag {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            padding: 0 8px;
+        }
+
+        /* Main Container */
+        .workspace {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 40px 24px 72px;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            margin: 0 0 4px 0;
+        }
+
+        .page-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Panels */
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .panel-title {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: -0.01em;
+        }
+
+        .panel-meta {
+            font-size: 0.76rem;
+            color: var(--text-subtle);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Drop Zone */
+        .drop-zone {
+            flex: 1;
+            min-height: 280px;
+            border: 1px dashed var(--border-strong);
+            border-radius: 8px;
+            background: var(--surface-2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 32px 20px;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: var(--text);
+            background: var(--surface);
+        }
+
+        .drop-icon {
+            font-size: 1.35rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .drop-title {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+
+        .drop-hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .file-chip {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            background: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid var(--success-border);
+            font-size: 0.8rem;
+            font-weight: 500;
+            max-width: 100%;
+        }
+
+        .file-chip.show { display: inline-flex; }
+
+        .file-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 210px;
+        }
+
+        .file-clear {
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            padding: 0;
+            font-size: 0.9rem;
+            display: flex;
+        }
+
+        /* Textarea */
+        .jd-box {
+            flex: 1;
+            min-height: 280px;
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface-2);
+            color: var(--text);
+            padding: 14px 16px;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            resize: vertical;
+            font-family: inherit;
+            transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+        }
+
+        .jd-box::placeholder { color: var(--text-subtle); }
+
+        .jd-box:focus {
+            outline: none;
+            background: var(--surface);
+            border-color: var(--text);
+            box-shadow: 0 0 0 3px var(--ring);
+        }
+
+        /* Action Footer */
+        .action-bar {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .action-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-solid {
+            background: var(--btn-primary-bg);
+            color: var(--btn-primary-text);
+            border: none;
+            border-radius: 7px;
+            padding: 9px 18px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.15s, opacity 0.15s;
+        }
+
+        .btn-solid:hover { background: var(--btn-primary-hover); }
+        .btn-solid:disabled { opacity: 0.65; cursor: not-allowed; }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .btn-ghost:hover {
+            color: var(--text);
+            border-color: var(--border-strong);
+            background: var(--surface-2);
+        }
+
+        .alert {
+            border-radius: 8px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="app-header">
+    <div class="header-inner">
+        <div class="d-flex align-items-center gap-4">
+            <a href="{{ url_for('home') }}" class="brand">
+                <span class="brand-mark">R</span>
+                <span>Resume Analyzer</span>
+            </a>
+           <nav class="nav-tabs-clean d-none d-md-flex">
+            <a href="{{ url_for('home') }}" class="nav-item-link">Home</a>
+            <a href="{{ url_for('resume.dashboard') }}" class="nav-item-link active">New Analysis</a>
+            <a href="{{ url_for('resume.history') }}" class="nav-item-link">History</a>
+            </nav>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+            <button type="button" class="icon-btn" id="themeToggle" title="Switch theme">
+                <i class="bi bi-moon" id="themeIcon"></i>
+            </button>
+            <span class="user-tag d-none d-sm-inline">{{ current_user.username }}</span>
+            <a href="{{ url_for('auth.logout') }}" class="icon-btn" title="Log out">
+                <i class="bi bi-box-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main class="workspace">
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">New Resume Analysis</h1>
+            <p class="page-desc">Compare a candidate resume against a target job description to measure keyword and skill alignment.</p>
+        </div>
+        <a href="{{ url_for('resume.history') }}" class="btn-ghost">
+            <i class="bi bi-clock-history"></i> View History
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show mb-4" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data" id="analyzeForm">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="row g-3">
+            <div class="col-lg-5">
+                <div class="panel">
+                    <div class="panel-label">
+                        <span class="panel-title">01 &nbsp;Resume File</span>
+                        <span class="panel-meta">PDF, DOCX</span>
+                    </div>
+
+                    <div class="drop-zone" id="dropZone">
+                        <i class="bi bi-upload drop-icon"></i>
+                        <p class="drop-title">Click to upload or drag and drop</p>
+                        <p class="drop-hint">Maximum recommended size: 5 MB</p>
+                        <input type="file" name="resume" id="resumeInput" accept=".pdf,.docx" hidden required>
+
+                        <div class="file-chip" id="fileChip">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span class="file-name" id="fileName"></span>
+                            <button type="button" class="file-clear" id="removeFileBtn" title="Remove">
+                                <i class="bi bi-x"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="panel">
+                    <div class="panel-label">
+                        <span class="panel-title">02 &nbsp;Job Description</span>
+                        <span class="panel-meta" id="charCount">0 chars</span>
+                    </div>
+
+                    <textarea
+                        class="jd-box"
+                        name="jobDescription"
+                        id="jdInput"
+                        placeholder="Paste the full job description including role title, required skills, and responsibilities..."
+                        required
+                    ></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <span class="action-note">
+                <i class="bi bi-lock"></i>
+                Processed securely and stored privately in your history.
+            </span>
+
+            <button type="submit" class="btn-solid" id="analyzeBtn">
+                <span class="spinner-border spinner-border-sm d-none" id="btnSpinner" role="status"></span>
+                <span id="btnText">Run Analysis</span>
+                <i class="bi bi-arrow-right" id="btnArrow"></i>
+            </button>
+        </div>
+    </form>
+</main>
+
+<script>
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function applyTheme(t) {
+        htmlEl.setAttribute("data-theme", t);
+        localStorage.setItem("resumeai_theme", t);
+        themeIcon.className = t === "dark" ? "bi bi-sun" : "bi bi-moon";
+    }
+    applyTheme(localStorage.getItem("resumeai_theme") || "light");
+
+    themeToggle.addEventListener("click", () => {
+        applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    const dropZone = document.getElementById("dropZone");
+    const resumeInput = document.getElementById("resumeInput");
+    const fileChip = document.getElementById("fileChip");
+    const fileName = document.getElementById("fileName");
+    const removeFileBtn = document.getElementById("removeFileBtn");
+
+    function showFile(file) {
+        fileName.textContent = file.name;
+        fileChip.classList.add("show");
+    }
+
+    dropZone.addEventListener("click", (e) => {
+        if (e.target.closest("#removeFileBtn")) return;
+        resumeInput.click();
+    });
+    resumeInput.addEventListener("change", () => {
+        if (resumeInput.files.length) showFile(resumeInput.files[0]);
+    });
+    removeFileBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        resumeInput.value = "";
+        fileChip.classList.remove("show");
+        fileName.textContent = "";
+    });
+    dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("dragover"); });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+    dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("dragover");
+        if (e.dataTransfer.files.length) {
+            resumeInput.files = e.dataTransfer.files;
+            showFile(e.dataTransfer.files[0]);
+        }
+    });
+
+    const jdInput = document.getElementById("jdInput");
+    const charCount = document.getElementById("charCount");
+    jdInput.addEventListener("input", () => {
+        charCount.textContent = `${jdInput.value.length.toLocaleString()} chars`;
+    });
+
+    document.getElementById("analyzeForm").addEventListener("submit", () => {
+        const btn = document.getElementById("analyzeBtn");
+        btn.disabled = true;
+        document.getElementById("btnArrow").classList.add("d-none");
+        document.getElementById("btnSpinner").classList.remove("d-none");
+        document.getElementById("btnText").textContent = "Analyzing...";
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

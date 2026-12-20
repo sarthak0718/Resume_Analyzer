@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>History — Resume Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root, [data-theme="light"] {
+            --bg: #fafafa;
+            --surface: #ffffff;
+            --surface-2: #f4f4f5;
+            --border: #e4e4e7;
+            --border-strong: #d4d4d8;
+            --text: #09090b;
+            --text-muted: #71717a;
+            --text-subtle: #a1a1aa;
+            --btn-bg: #09090b;
+            --btn-text: #ffffff;
+            --btn-hover: #27272a;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --low-text: #b91c1c;
+            --low-bg: #fee2e2;
+            --low-bar: #ef4444;
+            --mid-text: #b45309;
+            --mid-bg: #fef3c7;
+            --mid-bar: #f59e0b;
+            --high-text: #15803d;
+            --high-bg: #dcfce7;
+            --high-bar: #22c55e;
+        }
+
+        [data-theme="dark"] {
+            --bg: #09090b;
+            --surface: #111113;
+            --surface-2: #18181b;
+            --border: #27272a;
+            --border-strong: #3f3f46;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --text-subtle: #71717a;
+            --btn-bg: #fafafa;
+            --btn-text: #09090b;
+            --btn-hover: #e4e4e7;
+            --danger: #f87171;
+            --danger-bg: rgba(239, 68, 68, 0.12);
+            --low-text: #fca5a5;
+            --low-bg: rgba(239, 68, 68, 0.14);
+            --low-bar: #ef4444;
+            --mid-text: #fcd34d;
+            --mid-bg: rgba(245, 158, 11, 0.14);
+            --mid-bar: #f59e0b;
+            --high-text: #86efac;
+            --high-bg: rgba(34, 197, 94, 0.14);
+            --high-bar: #22c55e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        .app-header {
+            height: 56px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-inner {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.92rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-mark {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--text);
+            color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: color 0.15s, background 0.15s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text);
+            background: var(--surface-2);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.15s;
+        }
+
+        .icon-btn:hover {
+            color: var(--text);
+            border-color: var(--border-strong);
+            background: var(--surface-2);
+        }
+
+        /* Main */
+        .workspace {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 40px 24px 72px;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            margin-bottom: 4px;
+        }
+
+        .page-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .btn-solid {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 7px;
+            padding: 8px 14px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.15s;
+        }
+
+        .btn-solid:hover { background: var(--btn-hover); }
+
+        /* Flash */
+        .flash-msg {
+            background: var(--high-bg);
+            color: var(--high-text);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .flash-msg.hide {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+
+        .flash-close {
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            font-size: 1.05rem;
+            opacity: 0.7;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .flash-close:hover { opacity: 1; }
+
+        /* Table Container */
+        .table-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 780px;
+        }
+
+        thead th {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-2);
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.12s;
+        }
+
+        tbody tr:last-child { border-bottom: none; }
+        tbody tr:hover { background: var(--surface-2); }
+
+        td {
+            padding: 16px;
+            vertical-align: middle;
+            font-size: 0.86rem;
+        }
+
+        /* Candidate Cell */
+        .cand-name {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .cand-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        /* JD Cell */
+        .jd-text {
+            color: var(--text-muted);
+            max-width: 220px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.45;
+            font-size: 0.82rem;
+        }
+
+        /* Skills Cell */
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            max-width: 220px;
+        }
+
+        .skill-tag {
+            font-size: 0.72rem;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 5px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .empty-note {
+            font-size: 0.78rem;
+            color: var(--text-subtle);
+            font-style: italic;
+        }
+
+        /* Score Cell */
+        .score-box {
+            min-width: 100px;
+        }
+
+        .score-pill {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .score-low { background: var(--low-bg); color: var(--low-text); }
+        .score-mid { background: var(--mid-bg); color: var(--mid-text); }
+        .score-high { background: var(--high-bg); color: var(--high-text); }
+
+        .bar-track {
+            width: 84px;
+            height: 4px;
+            border-radius: 999px;
+            background: var(--surface-2);
+            overflow: hidden;
+        }
+
+        .bar-fill { height: 100%; border-radius: 999px; }
+        .bar-low { background: var(--low-bar); }
+        .bar-mid { background: var(--mid-bar); }
+        .bar-high { background: var(--high-bar); }
+
+        /* Date Cell */
+        .date-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        /* Actions Cell */
+        .actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-xs {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 30px;
+            padding: 0 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.12s;
+        }
+
+        .btn-xs:hover {
+            background: var(--surface-2);
+            border-color: var(--border-strong);
+        }
+
+        .btn-xs-primary {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border-color: var(--btn-bg);
+        }
+
+        .btn-xs-primary:hover {
+            background: var(--btn-hover);
+            border-color: var(--btn-hover);
+        }
+
+        .btn-xs-danger {
+            color: var(--danger);
+            border-color: transparent;
+            background: transparent;
+            padding: 0 8px;
+        }
+
+        .btn-xs-danger:hover {
+            background: var(--danger-bg);
+            border-color: transparent;
+        }
+
+        /* Empty State */
+        .empty-state {
+            background: var(--surface);
+            border: 1px dashed var(--border-strong);
+            border-radius: 10px;
+            padding: 64px 24px;
+            text-align: center;
+        }
+
+        .empty-state i {
+            font-size: 2rem;
+            color: var(--text-subtle);
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .empty-state h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .empty-state p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="app-header">
+    <div class="header-inner">
+        <div class="header-left">
+            <a href="{{ url_for('home') }}" class="brand">
+                <span class="brand-mark">R</span>
+                <span>Resume Analyzer</span>
+            </a>
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('resume.dashboard') }}" class="nav-link">New Analysis</a>
+                <a href="{{ url_for('resume.history') }}" class="nav-link active">History</a>
+            </nav>
+        </div>
+
+        <div class="header-right">
+            <button type="button" class="icon-btn" id="themeToggle" title="Switch theme">
+                <i class="bi bi-moon" id="themeIcon"></i>
+            </button>
+            <a href="{{ url_for('auth.logout') }}" class="icon-btn" title="Log out">
+                <i class="bi bi-box-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main class="workspace">
+    <div class="page-heading">
+        <div>
+            <h1 class="page-title">Analysis History</h1>
+            <p class="page-desc">
+                {% if analysis_entries %}
+                    {{ analysis_entries|length }} saved resume scan{{ '' if analysis_entries|length == 1 else 's' }}.
+                {% else %}
+                    Review your past resume comparisons and download improved drafts.
+                {% endif %}
+            </p>
+        </div>
+        <a href="{{ url_for('resume.dashboard') }}" class="btn-solid">
+            <i class="bi bi-plus-lg"></i> New Analysis
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="flash-msg" role="alert">
+                    <span style="display:flex; align-items:center; gap:8px;">
+                        <i class="bi bi-check-circle"></i> {{ msg }}
+                    </span>
+                    <button type="button" class="flash-close" onclick="this.parentElement.remove()" title="Dismiss">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if analysis_entries %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Candidate</th>
+                        <th>Job Description</th>
+                        <th>Matched Skills</th>
+                        <th>Match Score</th>
+                        <th>Date</th>
+                        <th style="text-align: right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in analysis_entries %}
+                        {% set score = entry.match_percentage|default(0)|int %}
+                        <tr>
+                            <td>
+                                <div class="cand-name">{{ entry.holder_name|default('Candidate') }}</div>
+                                <div class="cand-sub">
+                                    {% if entry.holder_email and entry.holder_email != 'N/A' %}
+                                        <span>{{ entry.holder_email }}</span>
+                                    {% endif %}
+                                    {% if entry.holder_phone and entry.holder_phone != 'N/A' %}
+                                        <span>{{ entry.holder_phone }}</span>
+                                    {% endif %}
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="jd-text">{{ entry.job_description|default('No description provided.') }}</div>
+                            </td>
+
+                            <td>
+                                {% if entry.matched_skills %}
+                                    <div class="skill-list">
+                                        {% for skill in entry.matched_skills[:4] %}
+                                            <span class="skill-tag">{{ skill }}</span>
+                                        {% endfor %}
+                                        {% if entry.matched_skills|length > 4 %}
+                                            <span class="skill-tag">+{{ entry.matched_skills|length - 4 }}</span>
+                                        {% endif %}
+                                    </div>
+                                {% else %}
+                                    <span class="empty-note">None recorded</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <div class="score-box">
+                                    <span class="score-pill {% if score < 50 %}score-low{% elif score < 80 %}score-mid{% else %}score-high{% endif %}">
+                                        {{ score }}%
+                                    </span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill {% if score < 50 %}bar-low{% elif score < 80 %}bar-mid{% else %}bar-high{% endif %}" style="width: {{ score }}%;"></div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="date-text">{{ (entry.timestamp|string)[:16] }}</span>
+                            </td>
+
+                            <td>
+                                <div class="actions">
+                                    <a href="{{ url_for('resume.view_result', entry_id=entry.id) }}" class="btn-xs btn-xs-primary">
+                                        View
+                                    </a>
+                                    {% if entry.resume_url %}
+                                        <a href="{{ entry.resume_url }}" class="btn-xs" target="_blank" title="Original Resume">
+                                            <i class="bi bi-file-earmark-text"></i>
+                                        </a>
+                                    {% endif %}
+                                    {% if entry.improved_resume_url %}
+                                        <a href="{{ entry.improved_resume_url }}" class="btn-xs" title="Download Improved .docx">
+                                            <i class="bi bi-download"></i>
+                                        </a>
+                                    {% endif %}
+                                    <form action="{{ url_for('resume.delete_entry') }}" method="POST" onsubmit="return confirm('Delete this analysis?');" style="margin: 0;">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <input type="hidden" name="entry_id" value="{{ entry.id }}">
+                                        <button type="submit" class="btn-xs btn-xs-danger" title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <h3>No analyses yet</h3>
+            <p>Upload a resume and job description to see your match score and skill breakdown here.</p>
+            <a href="{{ url_for('resume.dashboard') }}" class="btn-solid">
+                <i class="bi bi-upload"></i> Analyze your first resume
+            </a>
+        </div>
+    {% endif %}
+</main>
+
+<script>
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function applyTheme(t) {
+        htmlEl.setAttribute("data-theme", t);
+        localStorage.setItem("resumeai_theme", t);
+        themeIcon.className = t === "dark" ? "bi bi-sun" : "bi bi-moon";
+    }
+    applyTheme(localStorage.getItem("resumeai_theme") || "light");
+
+    themeToggle.addEventListener("click", () => {
+        applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    // Auto-dismiss flash messages after 3.5s
+    document.querySelectorAll('.flash-msg').forEach((el) => {
+        setTimeout(() => {
+            el.classList.add('hide');
+            setTimeout(() => el.remove(), 400);
+        }, 3500);
+    });
+</script>
+</body>
+</html>

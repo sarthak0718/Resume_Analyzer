@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root, [data-theme="light"] {
+            --bg: #fafafa;
+            --surface: #ffffff;
+            --surface-2: #f4f4f5;
+            --border: #e4e4e7;
+            --border-strong: #d4d4d8;
+            --text: #09090b;
+            --text-muted: #71717a;
+            --btn-bg: #09090b;
+            --btn-text: #ffffff;
+            --btn-hover: #27272a;
+        }
+
+        [data-theme="dark"] {
+            --bg: #09090b;
+            --surface: #111113;
+            --surface-2: #18181b;
+            --border: #27272a;
+            --border-strong: #3f3f46;
+            --text: #fafafa;
+            --text-muted: #a1a1aa;
+            --btn-bg: #fafafa;
+            --btn-text: #09090b;
+            --btn-hover: #e4e4e7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        .site-header {
+            height: 60px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+        }
+
+        .header-inner {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.94rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-mark {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--text);
+            color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.15s;
+        }
+
+        .icon-btn:hover {
+            color: var(--text);
+            border-color: var(--border-strong);
+            background: var(--surface-2);
+        }
+
+        .btn-solid {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 7px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.15s;
+        }
+
+        .btn-solid:hover {
+            background: var(--btn-hover);
+        }
+
+        .btn-ghost {
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 7px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .btn-ghost:hover {
+            color: var(--text);
+            border-color: var(--border-strong);
+            background: var(--surface-2);
+        }
+
+        /* Hero */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 72px 24px 64px;
+        }
+
+        .hero {
+            max-width: 680px;
+            text-align: center;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.12;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-cta .btn-solid,
+        .hero-cta .btn-ghost {
+            padding: 11px 22px;
+            font-size: 0.9rem;
+        }
+
+        /* Feature Grid */
+        .features {
+            width: 100%;
+            max-width: 960px;
+            margin-top: 72px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: left;
+        }
+
+        .feature-icon {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .feature-card p {
+            font-size: 0.83rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 18px 24px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .features {
+                grid-template-columns: 1fr;
+                margin-top: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="{{ url_for('home') }}" class="brand">
+                <span class="brand-mark">R</span>
+                <span>Resume Analyzer</span>
+            </a>
+
+            <div class="header-actions">
+                <button type="button" class="icon-btn" id="themeToggle" title="Switch theme">
+                    <i class="bi bi-moon" id="themeIcon"></i>
+                </button>
+                <a href="{{ url_for('auth.login') }}" class="btn-ghost">Sign in</a>
+                <a href="{{ url_for('auth.register') }}" class="btn-solid">Get Started</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="hero-label">Resume &amp; Job Description Matching</span>
+            <h1>Know how well your resume fits the role.</h1>
+            <p>Upload your PDF or DOCX resume, compare it against any job description, and get clear keyword gaps plus an improved version ready to submit.</p>
+            <div class="hero-cta">
+                <a href="{{ url_for('auth.login') }}" class="btn-solid">
+                    Get Started <i class="bi bi-arrow-right"></i>
+                </a>
+                <a href="{{ url_for('auth.register') }}" class="btn-ghost">
+                    Create an account
+                </a>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <i class="bi bi-crosshair feature-icon"></i>
+                <h3>Keyword &amp; ATS Scoring</h3>
+                <p>See an objective match percentage between your resume skills and the target job requirements.</p>
+            </div>
+            <div class="feature-card">
+                <i class="bi bi-file-earmark-check feature-icon"></i>
+                <h3>Improved Resume Export</h3>
+                <p>Download an updated <code>.docx</code> draft tailored to the role without losing your original file.</p>
+            </div>
+            <div class="feature-card">
+                <i class="bi bi-clock-history feature-icon"></i>
+                <h3>Private Analysis History</h3>
+                <p>Keep track of every scan, compare versions over time, and revisit past reports anytime.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Resume Analyzer &middot; Built for focused job applications
+    </footer>
+
+    <script>
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById("themeToggle");
+        const themeIcon = document.getElementById("themeIcon");
+
+        function applyTheme(t) {
+            htmlEl.setAttribute("data-theme", t);
+            localStorage.setItem("resumeai_theme", t);
+            themeIcon.className = t === "dark" ? "bi bi-sun" : "bi bi-moon";
+        }
+        applyTheme(localStorage.getItem("resumeai_theme") || "light");
+
+        themeToggle.addEventListener("click", () => {
+            applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+    </script>
+</body>
+</html>
