@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,60 +9,77 @@
 
     <style>
         :root, [data-theme="light"] {
-            --bg: #fafafa;
-            --surface: #ffffff;
-            --surface-2: #f4f4f5;
-            --border: #e4e4e7;
-            --border-strong: #d4d4d8;
-            --text: #09090b;
-            --text-muted: #71717a;
-            --text-subtle: #a1a1aa;
-            --btn-bg: #09090b;
+            --bg: #f8fafc;
+            --bg-glow: rgba(37, 99, 235, 0.07);
+            --grid-line: rgba(15, 23, 42, 0.04);
+            --nav-bg: rgba(255, 255, 255, 0.78);
+            --surface: rgba(255, 255, 255, 0.92);
+            --surface-2: #f1f5f9;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --text-subtle: #94a3b8;
+            --brand-grad: linear-gradient(135deg, #2563eb, #10b981);
+            --btn-bg: #2563eb;
             --btn-text: #ffffff;
-            --btn-hover: #27272a;
+            --btn-hover: #1d4ed8;
+            --btn-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+            --card-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
             --danger: #dc2626;
-            --danger-bg: #fef2f2;
+            --danger-bg: rgba(239, 68, 68, 0.1);
             --low-text: #b91c1c;
-            --low-bg: #fee2e2;
+            --low-bg: rgba(239, 68, 68, 0.12);
             --low-bar: #ef4444;
             --mid-text: #b45309;
-            --mid-bg: #fef3c7;
+            --mid-bg: rgba(245, 158, 11, 0.14);
             --mid-bar: #f59e0b;
             --high-text: #15803d;
-            --high-bg: #dcfce7;
-            --high-bar: #22c55e;
+            --high-bg: rgba(16, 185, 129, 0.14);
+            --high-bar: #10b981;
         }
 
         [data-theme="dark"] {
-            --bg: #09090b;
-            --surface: #111113;
-            --surface-2: #18181b;
-            --border: #27272a;
-            --border-strong: #3f3f46;
-            --text: #fafafa;
-            --text-muted: #a1a1aa;
-            --text-subtle: #71717a;
-            --btn-bg: #fafafa;
-            --btn-text: #09090b;
-            --btn-hover: #e4e4e7;
-            --danger: #f87171;
-            --danger-bg: rgba(239, 68, 68, 0.12);
-            --low-text: #fca5a5;
-            --low-bg: rgba(239, 68, 68, 0.14);
-            --low-bar: #ef4444;
+            --bg: #060a14;
+            --bg-glow: rgba(37, 99, 235, 0.14);
+            --grid-line: rgba(255, 255, 255, 0.03);
+            --nav-bg: rgba(6, 10, 20, 0.72);
+            --surface: rgba(15, 23, 42, 0.72);
+            --surface-2: rgba(2, 6, 23, 0.58);
+            --border: rgba(148, 163, 184, 0.14);
+            --border-strong: rgba(148, 163, 184, 0.28);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-subtle: #64748b;
+            --brand-grad: linear-gradient(135deg, #3b82f6, #10b981);
+            --btn-bg: #2563eb;
+            --btn-text: #ffffff;
+            --btn-hover: #3b82f6;
+            --btn-shadow: 0 6px 22px rgba(37, 99, 235, 0.35);
+            --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+            --danger: #fb7185;
+            --danger-bg: rgba(244, 63, 94, 0.14);
+            --low-text: #fda4af;
+            --low-bg: rgba(244, 63, 94, 0.14);
+            --low-bar: #f43f5e;
             --mid-text: #fcd34d;
             --mid-bg: rgba(245, 158, 11, 0.14);
             --mid-bar: #f59e0b;
-            --high-text: #86efac;
-            --high-bg: rgba(34, 197, 94, 0.14);
-            --high-bar: #22c55e;
+            --high-text: #6ee7b7;
+            --high-bg: rgba(16, 185, 129, 0.14);
+            --high-bar: #10b981;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 50% 0%, var(--bg-glow), transparent 52%),
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 100% 100%, 42px 42px, 42px 42px;
             color: var(--text);
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
@@ -70,8 +87,10 @@
 
         /* Header */
         .app-header {
-            height: 56px;
-            background: var(--surface);
+            height: 64px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
@@ -93,7 +112,7 @@
         .header-left {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 28px;
         }
 
         .brand {
@@ -103,21 +122,22 @@
             text-decoration: none;
             color: var(--text);
             font-weight: 600;
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             letter-spacing: -0.02em;
         }
 
         .brand-mark {
-            width: 24px;
-            height: 24px;
-            border-radius: 6px;
-            background: var(--text);
-            color: var(--bg);
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: var(--brand-grad);
+            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.72rem;
+            font-size: 0.8rem;
             font-weight: 700;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
         }
 
         .nav-links {
@@ -131,14 +151,19 @@
             font-size: 0.85rem;
             font-weight: 500;
             color: var(--text-muted);
-            padding: 6px 12px;
-            border-radius: 6px;
+            padding: 7px 12px;
+            border-radius: 8px;
             transition: color 0.15s, background 0.15s;
         }
 
-        .nav-link:hover, .nav-link.active {
+        .nav-link:hover {
             color: var(--text);
             background: var(--surface-2);
+        }
+
+        .nav-link.active {
+            color: #3b82f6;
+            background: rgba(59, 130, 246, 0.12);
         }
 
         .header-right {
@@ -148,11 +173,11 @@
         }
 
         .icon-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 6px;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
             border: 1px solid var(--border);
-            background: transparent;
+            background: var(--surface);
             color: var(--text-muted);
             display: inline-flex;
             align-items: center;
@@ -166,14 +191,13 @@
         .icon-btn:hover {
             color: var(--text);
             border-color: var(--border-strong);
-            background: var(--surface-2);
         }
 
         /* Main */
         .workspace {
             max-width: 1120px;
             margin: 0 auto;
-            padding: 40px 24px 72px;
+            padding: 44px 24px 72px;
         }
 
         .page-heading {
@@ -181,15 +205,15 @@
             align-items: flex-end;
             justify-content: space-between;
             gap: 16px;
-            margin-bottom: 24px;
+            margin-bottom: 26px;
             padding-bottom: 20px;
             border-bottom: 1px solid var(--border);
             flex-wrap: wrap;
         }
 
         .page-title {
-            font-size: 1.5rem;
-            font-weight: 600;
+            font-size: 1.65rem;
+            font-weight: 700;
             letter-spacing: -0.025em;
             margin-bottom: 4px;
         }
@@ -203,33 +227,38 @@
             background: var(--btn-bg);
             color: var(--btn-text);
             border: none;
-            border-radius: 7px;
-            padding: 8px 14px;
-            font-size: 0.84rem;
+            border-radius: 9px;
+            padding: 9px 16px;
+            font-size: 0.85rem;
             font-weight: 500;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: background 0.15s;
+            box-shadow: var(--btn-shadow);
+            transition: background 0.15s, transform 0.1s;
         }
 
-        .btn-solid:hover { background: var(--btn-hover); }
+        .btn-solid:hover {
+            background: var(--btn-hover);
+            transform: translateY(-1px);
+        }
 
         /* Flash */
         .flash-msg {
             background: var(--high-bg);
             color: var(--high-text);
-            border: 1px solid var(--border);
-            padding: 10px 14px;
-            border-radius: 8px;
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            padding: 11px 14px;
+            border-radius: 10px;
             font-size: 0.85rem;
             font-weight: 500;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
+            backdrop-filter: blur(10px);
             transition: opacity 0.4s ease, transform 0.4s ease;
         }
 
@@ -244,7 +273,7 @@
             color: inherit;
             cursor: pointer;
             font-size: 1.05rem;
-            opacity: 0.7;
+            opacity: 0.75;
             padding: 0;
             display: inline-flex;
             align-items: center;
@@ -255,9 +284,12 @@
         /* Table Container */
         .table-wrap {
             background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 14px;
             overflow-x: auto;
+            box-shadow: var(--card-shadow);
         }
 
         table {
@@ -271,9 +303,9 @@
             font-size: 0.72rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
             color: var(--text-muted);
-            padding: 12px 16px;
+            padding: 14px 18px;
             border-bottom: 1px solid var(--border);
             background: var(--surface-2);
             white-space: nowrap;
@@ -281,14 +313,14 @@
 
         tbody tr {
             border-bottom: 1px solid var(--border);
-            transition: background 0.12s;
+            transition: background 0.14s;
         }
 
         tbody tr:last-child { border-bottom: none; }
-        tbody tr:hover { background: var(--surface-2); }
+        tbody tr:hover { background: rgba(59, 130, 246, 0.04); }
 
         td {
-            padding: 16px;
+            padding: 16px 18px;
             vertical-align: middle;
             font-size: 0.86rem;
         }
@@ -324,18 +356,18 @@
         .skill-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px;
-            max-width: 220px;
+            gap: 5px;
+            max-width: 230px;
         }
 
         .skill-tag {
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             font-weight: 500;
-            padding: 2px 8px;
-            border-radius: 5px;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--text-muted);
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: var(--text);
         }
 
         .empty-note {
@@ -351,21 +383,21 @@
 
         .score-pill {
             display: inline-block;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             font-variant-numeric: tabular-nums;
-            padding: 2px 8px;
+            padding: 3px 9px;
             border-radius: 999px;
             margin-bottom: 6px;
         }
 
-        .score-low { background: var(--low-bg); color: var(--low-text); }
-        .score-mid { background: var(--mid-bg); color: var(--mid-text); }
-        .score-high { background: var(--high-bg); color: var(--high-text); }
+        .score-low { background: var(--low-bg); color: var(--low-text); border: 1px solid rgba(244, 63, 94, 0.25); }
+        .score-mid { background: var(--mid-bg); color: var(--mid-text); border: 1px solid rgba(245, 158, 11, 0.25); }
+        .score-high { background: var(--high-bg); color: var(--high-text); border: 1px solid rgba(16, 185, 129, 0.25); }
 
         .bar-track {
-            width: 84px;
-            height: 4px;
+            width: 88px;
+            height: 5px;
             border-radius: 999px;
             background: var(--surface-2);
             overflow: hidden;
@@ -397,22 +429,22 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            height: 30px;
-            padding: 0 10px;
-            border-radius: 6px;
+            height: 32px;
+            padding: 0 11px;
+            border-radius: 7px;
             font-size: 0.78rem;
             font-weight: 500;
             text-decoration: none;
             border: 1px solid var(--border);
-            background: var(--surface);
+            background: var(--surface-2);
             color: var(--text);
             cursor: pointer;
-            transition: all 0.12s;
+            transition: all 0.14s;
         }
 
         .btn-xs:hover {
-            background: var(--surface-2);
             border-color: var(--border-strong);
+            color: var(--text);
         }
 
         .btn-xs-primary {
@@ -424,46 +456,50 @@
         .btn-xs-primary:hover {
             background: var(--btn-hover);
             border-color: var(--btn-hover);
+            color: #ffffff;
         }
 
         .btn-xs-danger {
             color: var(--danger);
             border-color: transparent;
             background: transparent;
-            padding: 0 8px;
+            padding: 0 9px;
         }
 
         .btn-xs-danger:hover {
             background: var(--danger-bg);
             border-color: transparent;
+            color: var(--danger);
         }
 
         /* Empty State */
         .empty-state {
             background: var(--surface);
+            backdrop-filter: blur(14px);
             border: 1px dashed var(--border-strong);
-            border-radius: 10px;
-            padding: 64px 24px;
+            border-radius: 16px;
+            padding: 72px 24px;
             text-align: center;
+            box-shadow: var(--card-shadow);
         }
 
         .empty-state i {
-            font-size: 2rem;
-            color: var(--text-subtle);
-            margin-bottom: 12px;
+            font-size: 2.2rem;
+            color: #3b82f6;
+            margin-bottom: 14px;
             display: inline-block;
         }
 
         .empty-state h3 {
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             font-weight: 600;
             margin-bottom: 6px;
         }
 
         .empty-state p {
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             color: var(--text-muted);
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         @media (max-width: 768px) {
@@ -489,7 +525,7 @@
 
         <div class="header-right">
             <button type="button" class="icon-btn" id="themeToggle" title="Switch theme">
-                <i class="bi bi-moon" id="themeIcon"></i>
+                <i class="bi bi-sun" id="themeIcon"></i>
             </button>
             <a href="{{ url_for('auth.logout') }}" class="icon-btn" title="Log out">
                 <i class="bi bi-box-arrow-right"></i>
@@ -644,7 +680,7 @@
         localStorage.setItem("resumeai_theme", t);
         themeIcon.className = t === "dark" ? "bi bi-sun" : "bi bi-moon";
     }
-    applyTheme(localStorage.getItem("resumeai_theme") || "light");
+    applyTheme(localStorage.getItem("resumeai_theme") || "dark");
 
     themeToggle.addEventListener("click", () => {
         applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");

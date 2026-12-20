@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,38 +9,53 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <style>
         :root, [data-theme="light"] {
-            --bg: #fafafa;
-            --surface: #ffffff;
-            --surface-2: #f4f4f5;
-            --border: #e4e4e7;
-            --border-strong: #d4d4d8;
-            --text: #09090b;
-            --text-muted: #71717a;
-            --btn-bg: #09090b;
+            --bg: #f8fafc;
+            --bg-glow: rgba(37, 99, 235, 0.08);
+            --grid-line: rgba(15, 23, 42, 0.04);
+            --surface: rgba(255, 255, 255, 0.88);
+            --surface-2: #f1f5f9;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --brand-grad: linear-gradient(135deg, #2563eb, #10b981);
+            --btn-bg: #2563eb;
             --btn-text: #ffffff;
-            --btn-hover: #27272a;
-            --ring: rgba(9, 9, 11, 0.08);
+            --btn-hover: #1d4ed8;
+            --btn-shadow: 0 8px 24px rgba(37, 99, 235, 0.28);
+            --ring: rgba(37, 99, 235, 0.18);
+            --card-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
         }
 
         [data-theme="dark"] {
-            --bg: #09090b;
-            --surface: #111113;
-            --surface-2: #18181b;
-            --border: #27272a;
-            --border-strong: #3f3f46;
-            --text: #fafafa;
-            --text-muted: #a1a1aa;
-            --btn-bg: #fafafa;
-            --btn-text: #09090b;
-            --btn-hover: #e4e4e7;
-            --ring: rgba(250, 250, 250, 0.12);
+            --bg: #060a14;
+            --bg-glow: rgba(37, 99, 235, 0.16);
+            --grid-line: rgba(255, 255, 255, 0.03);
+            --surface: rgba(15, 23, 42, 0.72);
+            --surface-2: rgba(2, 6, 23, 0.65);
+            --border: rgba(148, 163, 184, 0.14);
+            --border-strong: rgba(148, 163, 184, 0.28);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --brand-grad: linear-gradient(135deg, #3b82f6, #10b981);
+            --btn-bg: #2563eb;
+            --btn-text: #ffffff;
+            --btn-hover: #3b82f6;
+            --btn-shadow: 0 8px 28px rgba(37, 99, 235, 0.35);
+            --ring: rgba(59, 130, 246, 0.25);
+            --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
         }
 
         * { box-sizing: border-box; }
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 50% 30%, var(--bg-glow), transparent 55%),
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 100% 100%, 42px 42px, 42px 42px;
             color: var(--text);
             min-height: 100vh;
             display: flex;
@@ -49,8 +64,20 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        /* Top Bar */
+        .top-bar-wrap {
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(6, 10, 20, 0.35);
+        }
+
+        [data-theme="light"] .top-bar-wrap {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
         .top-bar {
-            height: 60px;
+            height: 64px;
             padding: 0 24px;
             display: flex;
             align-items: center;
@@ -67,72 +94,93 @@
             text-decoration: none;
             color: var(--text);
             font-weight: 600;
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             letter-spacing: -0.02em;
         }
 
         .brand-mark {
-            width: 24px;
-            height: 24px;
-            border-radius: 6px;
-            background: var(--text);
-            color: var(--bg);
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: var(--brand-grad);
+            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.72rem;
+            font-size: 0.8rem;
             font-weight: 700;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
         }
 
         .icon-btn {
             width: 34px;
             height: 34px;
-            border-radius: 6px;
+            border-radius: 8px;
             border: 1px solid var(--border);
-            background: transparent;
+            background: var(--surface);
             color: var(--text-muted);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             font-size: 0.9rem;
-            transition: all 0.15s;
+            transition: all 0.15s ease;
         }
 
         .icon-btn:hover {
             color: var(--text);
             border-color: var(--border-strong);
-            background: var(--surface-2);
         }
 
+        /* Auth Card */
         main {
             flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 24px 20px 64px;
+            padding: 28px 20px 64px;
         }
 
         .auth-card {
             width: 100%;
-            max-width: 400px;
+            max-width: 410px;
             background: var(--surface);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 32px 28px;
+            border-radius: 16px;
+            padding: 36px 30px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .otp-icon-wrap {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            color: #3b82f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin: 0 auto 16px;
         }
 
         .auth-title {
-            font-size: 1.35rem;
-            font-weight: 600;
+            font-size: 1.5rem;
+            font-weight: 700;
             letter-spacing: -0.025em;
             margin: 0 0 6px;
+            text-align: center;
         }
 
         .auth-subtitle {
             font-size: 0.86rem;
             color: var(--text-muted);
-            margin: 0 0 24px;
+            margin: 0 0 26px;
+            text-align: center;
+            line-height: 1.5;
         }
 
         .form-label-clean {
@@ -140,20 +188,20 @@
             font-size: 0.8rem;
             font-weight: 500;
             color: var(--text);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .input-clean {
             width: 100%;
-            height: 40px;
-            padding: 0 12px;
-            border-radius: 7px;
+            height: 48px;
+            padding: 0 14px;
+            border-radius: 10px;
             border: 1px solid var(--border);
             background: var(--surface-2);
             color: var(--text);
-            font-size: 0.95rem;
+            font-size: 1.15rem;
             font-family: inherit;
-            letter-spacing: 0.25em;
+            letter-spacing: 0.35em;
             font-variant-numeric: tabular-nums;
             font-weight: 600;
             text-align: center;
@@ -162,39 +210,46 @@
 
         .input-clean::placeholder {
             color: var(--text-muted);
-            opacity: 0.5;
-            letter-spacing: 0.2em;
+            opacity: 0.45;
+            letter-spacing: 0.3em;
         }
 
         .input-clean:focus {
             outline: none;
-            background: var(--surface);
-            border-color: var(--text);
+            border-color: #3b82f6;
             box-shadow: 0 0 0 3px var(--ring);
         }
 
         .btn-solid {
             width: 100%;
-            height: 40px;
+            height: 42px;
             background: var(--btn-bg);
             color: var(--btn-text);
             border: none;
-            border-radius: 7px;
-            font-size: 0.88rem;
+            border-radius: 9px;
+            font-size: 0.9rem;
             font-weight: 500;
             cursor: pointer;
-            transition: background 0.15s;
-            margin-top: 6px;
+            box-shadow: var(--btn-shadow);
+            transition: background 0.15s, transform 0.1s;
+            margin-top: 8px;
         }
 
-        .btn-solid:hover { background: var(--btn-hover); }
+        .btn-solid:hover {
+            background: var(--btn-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-solid:active {
+            transform: translateY(0);
+        }
 
         .resend-box {
-            margin-top: 20px;
+            margin-top: 22px;
             padding-top: 18px;
             border-top: 1px solid var(--border);
             text-align: center;
-            font-size: 0.83rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
         }
 
@@ -202,9 +257,9 @@
             background: none;
             border: none;
             padding: 0;
-            font-size: 0.83rem;
+            font-size: 0.84rem;
             font-weight: 500;
-            color: var(--text);
+            color: #3b82f6;
             cursor: pointer;
             font-variant-numeric: tabular-nums;
             transition: opacity 0.15s;
@@ -221,27 +276,59 @@
         }
 
         .alert {
-            border-radius: 7px;
+            border-radius: 9px;
             font-size: 0.82rem;
-            padding: 9px 12px;
-            margin-bottom: 16px;
+            padding: 10px 13px;
+            margin-bottom: 18px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
         }
+
+        .alert-danger {
+            border-color: rgba(244, 63, 94, 0.3);
+            background: rgba(244, 63, 94, 0.1);
+            color: #fda4af;
+        }
+
+        [data-theme="light"] .alert-danger { color: #be123c; }
+
+        .alert-success {
+            border-color: rgba(16, 185, 129, 0.3);
+            background: rgba(16, 185, 129, 0.1);
+            color: #6ee7b7;
+        }
+
+        [data-theme="light"] .alert-success { color: #047857; }
+
+        .alert-info {
+            border-color: rgba(59, 130, 246, 0.3);
+            background: rgba(59, 130, 246, 0.1);
+            color: #93c5fd;
+        }
+
+        [data-theme="light"] .alert-info { color: #1d4ed8; }
     </style>
 </head>
 <body>
 
-    <header class="top-bar">
-        <a href="{{ url_for('home') }}" class="brand">
-            <span class="brand-mark">R</span>
-            <span>Resume Analyzer</span>
-        </a>
-        <button type="button" class="icon-btn" id="themeToggle" title="Switch theme">
-            <i class="bi bi-moon" id="themeIcon"></i>
-        </button>
-    </header>
+    <div class="top-bar-wrap">
+        <header class="top-bar">
+            <a href="{{ url_for('home') }}" class="brand">
+                <span class="brand-mark">R</span>
+                <span>Resume Analyzer</span>
+            </a>
+            <button type="button" class="icon-btn" id="themeToggle" title="Switch theme">
+                <i class="bi bi-sun" id="themeIcon"></i>
+            </button>
+        </header>
+    </div>
 
     <main>
         <div class="auth-card">
+            <div class="otp-icon-wrap">
+                <i class="bi bi-shield-check"></i>
+            </div>
             <h1 class="auth-title">Verify your email</h1>
             <p class="auth-subtitle">Enter the 6-digit verification code we sent to your inbox.</p>
 
@@ -255,7 +342,7 @@
                 {{ form.hidden_tag() }}
                 <div class="mb-3">
                     <label class="form-label-clean" for="otp">Verification code</label>
-                    {{ form.otp(class="input-clean", id="otp", placeholder="000000", maxlength="6", inputmode="numeric") }}
+                    {{ form.otp(class="input-clean", id="otp", placeholder="000000", maxlength="6", inputmode="numeric", autocomplete="one-time-code") }}
                 </div>
                 <button type="submit" class="btn-solid">Verify code</button>
             </form>
@@ -282,7 +369,7 @@
             localStorage.setItem("resumeai_theme", t);
             themeIcon.className = t === "dark" ? "bi bi-sun" : "bi bi-moon";
         }
-        applyTheme(localStorage.getItem("resumeai_theme") || "light");
+        applyTheme(localStorage.getItem("resumeai_theme") || "dark");
 
         themeToggle.addEventListener("click", () => {
             applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");

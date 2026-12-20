@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <title>New Analysis — Resume Analyzer</title>
@@ -10,46 +10,67 @@
 
     <style>
         :root, [data-theme="light"] {
-            --bg: #fafafa;
-            --surface: #ffffff;
-            --surface-2: #f4f4f5;
-            --border: #e4e4e7;
-            --border-strong: #d4d4d8;
-            --text: #09090b;
-            --text-muted: #71717a;
-            --text-subtle: #a1a1aa;
-            --btn-primary-bg: #09090b;
+            --bg: #f8fafc;
+            --bg-glow: rgba(37, 99, 235, 0.07);
+            --grid-line: rgba(15, 23, 42, 0.04);
+            --nav-bg: rgba(255, 255, 255, 0.78);
+            --surface: rgba(255, 255, 255, 0.92);
+            --surface-2: #f1f5f9;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --text-subtle: #94a3b8;
+            --brand-grad: linear-gradient(135deg, #2563eb, #10b981);
+            --btn-primary-bg: #2563eb;
             --btn-primary-text: #ffffff;
-            --btn-primary-hover: #27272a;
-            --ring: rgba(9, 9, 11, 0.08);
-            --success-bg: #ecfdf5;
-            --success-text: #065f46;
-            --success-border: #a7f3d0;
+            --btn-primary-hover: #1d4ed8;
+            --btn-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
+            --card-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+            --ring: rgba(37, 99, 235, 0.16);
+            --drop-bg: rgba(37, 99, 235, 0.04);
+            --drop-border: rgba(37, 99, 235, 0.35);
+            --success-bg: rgba(16, 185, 129, 0.12);
+            --success-text: #047857;
+            --success-border: rgba(16, 185, 129, 0.3);
         }
 
         [data-theme="dark"] {
-            --bg: #09090b;
-            --surface: #111113;
-            --surface-2: #18181b;
-            --border: #27272a;
-            --border-strong: #3f3f46;
-            --text: #fafafa;
-            --text-muted: #a1a1aa;
-            --text-subtle: #71717a;
-            --btn-primary-bg: #fafafa;
-            --btn-primary-text: #09090b;
-            --btn-primary-hover: #e4e4e7;
-            --ring: rgba(250, 250, 250, 0.12);
-            --success-bg: rgba(16, 185, 129, 0.1);
+            --bg: #060a14;
+            --bg-glow: rgba(37, 99, 235, 0.14);
+            --grid-line: rgba(255, 255, 255, 0.03);
+            --nav-bg: rgba(6, 10, 20, 0.72);
+            --surface: rgba(15, 23, 42, 0.72);
+            --surface-2: rgba(2, 6, 23, 0.62);
+            --border: rgba(148, 163, 184, 0.14);
+            --border-strong: rgba(148, 163, 184, 0.28);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-subtle: #64748b;
+            --brand-grad: linear-gradient(135deg, #3b82f6, #10b981);
+            --btn-primary-bg: #2563eb;
+            --btn-primary-text: #ffffff;
+            --btn-primary-hover: #3b82f6;
+            --btn-shadow: 0 8px 26px rgba(37, 99, 235, 0.35);
+            --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+            --ring: rgba(59, 130, 246, 0.25);
+            --drop-bg: rgba(59, 130, 246, 0.05);
+            --drop-border: rgba(59, 130, 246, 0.38);
+            --success-bg: rgba(16, 185, 129, 0.12);
             --success-text: #6ee7b7;
-            --success-border: rgba(16, 185, 129, 0.25);
+            --success-border: rgba(16, 185, 129, 0.28);
         }
 
         * { box-sizing: border-box; }
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 50% 0%, var(--bg-glow), transparent 52%),
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 100% 100%, 42px 42px, 42px 42px;
             color: var(--text);
             margin: 0;
             -webkit-font-smoothing: antialiased;
@@ -58,8 +79,10 @@
 
         /* Navbar */
         .app-header {
-            height: 56px;
-            background: var(--surface);
+            height: 64px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
@@ -85,21 +108,22 @@
             text-decoration: none;
             color: var(--text);
             font-weight: 600;
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             letter-spacing: -0.02em;
         }
 
         .brand-mark {
-            width: 24px;
-            height: 24px;
-            border-radius: 6px;
-            background: var(--text);
-            color: var(--bg);
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: var(--brand-grad);
+            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.72rem;
+            font-size: 0.8rem;
             font-weight: 700;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
         }
 
         .nav-tabs-clean {
@@ -113,8 +137,8 @@
             font-size: 0.85rem;
             font-weight: 500;
             color: var(--text-muted);
-            padding: 6px 12px;
-            border-radius: 6px;
+            padding: 7px 12px;
+            border-radius: 8px;
             transition: color 0.15s, background 0.15s;
         }
 
@@ -124,29 +148,29 @@
         }
 
         .nav-item-link.active {
-            color: var(--text);
-            background: var(--surface-2);
+            color: #3b82f6;
+            background: rgba(59, 130, 246, 0.12);
         }
 
         .icon-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 6px;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
             border: 1px solid var(--border);
-            background: transparent;
+            background: var(--surface);
             color: var(--text-muted);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             font-size: 0.9rem;
+            text-decoration: none;
             transition: all 0.15s;
         }
 
         .icon-btn:hover {
             color: var(--text);
             border-color: var(--border-strong);
-            background: var(--surface-2);
         }
 
         .user-tag {
@@ -160,7 +184,7 @@
         .workspace {
             max-width: 1120px;
             margin: 0 auto;
-            padding: 40px 24px 72px;
+            padding: 44px 24px 72px;
         }
 
         .page-heading {
@@ -171,11 +195,12 @@
             margin-bottom: 28px;
             padding-bottom: 20px;
             border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
         }
 
         .page-title {
-            font-size: 1.5rem;
-            font-weight: 600;
+            font-size: 1.65rem;
+            font-weight: 700;
             letter-spacing: -0.025em;
             margin: 0 0 4px 0;
         }
@@ -189,12 +214,15 @@
         /* Panels */
         .panel {
             background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 20px;
+            border-radius: 14px;
+            padding: 22px;
             height: 100%;
             display: flex;
             flex-direction: column;
+            box-shadow: var(--card-shadow);
         }
 
         .panel-label {
@@ -205,10 +233,21 @@
         }
 
         .panel-title {
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             font-weight: 600;
             color: var(--text);
             letter-spacing: -0.01em;
+        }
+
+        .step-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(59, 130, 246, 0.14);
+            color: #60a5fa;
+            margin-right: 6px;
         }
 
         .panel-meta {
@@ -220,10 +259,10 @@
         /* Drop Zone */
         .drop-zone {
             flex: 1;
-            min-height: 280px;
-            border: 1px dashed var(--border-strong);
-            border-radius: 8px;
-            background: var(--surface-2);
+            min-height: 290px;
+            border: 1.5px dashed var(--drop-border);
+            border-radius: 12px;
+            background: var(--drop-bg);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -231,25 +270,34 @@
             text-align: center;
             padding: 32px 20px;
             cursor: pointer;
-            transition: border-color 0.15s, background 0.15s;
+            transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
         }
 
         .drop-zone:hover, .drop-zone.dragover {
-            border-color: var(--text);
-            background: var(--surface);
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.09);
+            box-shadow: 0 0 0 3px var(--ring);
         }
 
-        .drop-icon {
+        .drop-icon-wrap {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            color: #3b82f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 1.35rem;
-            color: var(--text-muted);
-            margin-bottom: 10px;
+            margin-bottom: 14px;
         }
 
         .drop-title {
-            font-size: 0.88rem;
-            font-weight: 500;
+            font-size: 0.92rem;
+            font-weight: 600;
             color: var(--text);
-            margin-bottom: 3px;
+            margin-bottom: 4px;
         }
 
         .drop-hint {
@@ -262,9 +310,9 @@
             display: none;
             align-items: center;
             gap: 8px;
-            margin-top: 16px;
-            padding: 7px 12px;
-            border-radius: 6px;
+            margin-top: 18px;
+            padding: 8px 13px;
+            border-radius: 8px;
             background: var(--success-bg);
             color: var(--success-text);
             border: 1px solid var(--success-border);
@@ -288,20 +336,20 @@
             color: inherit;
             cursor: pointer;
             padding: 0;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             display: flex;
         }
 
         /* Textarea */
         .jd-box {
             flex: 1;
-            min-height: 280px;
+            min-height: 290px;
             width: 100%;
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 12px;
             background: var(--surface-2);
             color: var(--text);
-            padding: 14px 16px;
+            padding: 15px 16px;
             font-size: 0.88rem;
             line-height: 1.6;
             resize: vertical;
@@ -313,14 +361,13 @@
 
         .jd-box:focus {
             outline: none;
-            background: var(--surface);
-            border-color: var(--text);
+            border-color: #3b82f6;
             box-shadow: 0 0 0 3px var(--ring);
         }
 
         /* Action Footer */
         .action-bar {
-            margin-top: 20px;
+            margin-top: 22px;
             padding-top: 20px;
             border-top: 1px solid var(--border);
             display: flex;
@@ -342,26 +389,35 @@
             background: var(--btn-primary-bg);
             color: var(--btn-primary-text);
             border: none;
-            border-radius: 7px;
-            padding: 9px 18px;
-            font-size: 0.86rem;
+            border-radius: 9px;
+            padding: 10px 22px;
+            font-size: 0.88rem;
             font-weight: 500;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             cursor: pointer;
-            transition: background 0.15s, opacity 0.15s;
+            box-shadow: var(--btn-shadow);
+            transition: background 0.15s, transform 0.1s, opacity 0.15s;
         }
 
-        .btn-solid:hover { background: var(--btn-primary-hover); }
-        .btn-solid:disabled { opacity: 0.65; cursor: not-allowed; }
+        .btn-solid:hover {
+            background: var(--btn-primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-solid:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
 
         .btn-ghost {
-            background: transparent;
+            background: var(--surface);
             color: var(--text-muted);
             border: 1px solid var(--border);
-            border-radius: 7px;
-            padding: 7px 12px;
+            border-radius: 8px;
+            padding: 8px 14px;
             font-size: 0.82rem;
             font-weight: 500;
             text-decoration: none;
@@ -374,15 +430,32 @@
         .btn-ghost:hover {
             color: var(--text);
             border-color: var(--border-strong);
-            background: var(--surface-2);
         }
 
         .alert {
-            border-radius: 8px;
-            font-size: 0.85rem;
+            border-radius: 10px;
+            font-size: 0.84rem;
             border: 1px solid var(--border);
-            padding: 10px 14px;
+            padding: 11px 14px;
+            background: var(--surface);
+            color: var(--text);
         }
+
+        .alert-danger {
+            border-color: rgba(244, 63, 94, 0.3);
+            background: rgba(244, 63, 94, 0.1);
+            color: #fda4af;
+        }
+
+        [data-theme="light"] .alert-danger { color: #be123c; }
+
+        .alert-success {
+            border-color: rgba(16, 185, 129, 0.3);
+            background: rgba(16, 185, 129, 0.1);
+            color: #6ee7b7;
+        }
+
+        [data-theme="light"] .alert-success { color: #047857; }
     </style>
 </head>
 <body>
@@ -394,16 +467,16 @@
                 <span class="brand-mark">R</span>
                 <span>Resume Analyzer</span>
             </a>
-           <nav class="nav-tabs-clean d-none d-md-flex">
-            <a href="{{ url_for('home') }}" class="nav-item-link">Home</a>
-            <a href="{{ url_for('resume.dashboard') }}" class="nav-item-link active">New Analysis</a>
-            <a href="{{ url_for('resume.history') }}" class="nav-item-link">History</a>
+            <nav class="nav-tabs-clean d-none d-md-flex">
+                <a href="{{ url_for('home') }}" class="nav-item-link">Home</a>
+                <a href="{{ url_for('resume.dashboard') }}" class="nav-item-link active">New Analysis</a>
+                <a href="{{ url_for('resume.history') }}" class="nav-item-link">History</a>
             </nav>
         </div>
 
         <div class="d-flex align-items-center gap-2">
             <button type="button" class="icon-btn" id="themeToggle" title="Switch theme">
-                <i class="bi bi-moon" id="themeIcon"></i>
+                <i class="bi bi-sun" id="themeIcon"></i>
             </button>
             <span class="user-tag d-none d-sm-inline">{{ current_user.username }}</span>
             <a href="{{ url_for('auth.logout') }}" class="icon-btn" title="Log out">
@@ -438,16 +511,18 @@
     <form method="POST" enctype="multipart/form-data" id="analyzeForm">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
-        <div class="row g-3">
+        <div class="row g-4">
             <div class="col-lg-5">
                 <div class="panel">
                     <div class="panel-label">
-                        <span class="panel-title">01 &nbsp;Resume File</span>
+                        <span class="panel-title"><span class="step-badge">01</span> Resume File</span>
                         <span class="panel-meta">PDF, DOCX</span>
                     </div>
 
                     <div class="drop-zone" id="dropZone">
-                        <i class="bi bi-upload drop-icon"></i>
+                        <div class="drop-icon-wrap">
+                            <i class="bi bi-cloud-arrow-up"></i>
+                        </div>
                         <p class="drop-title">Click to upload or drag and drop</p>
                         <p class="drop-hint">Maximum recommended size: 5 MB</p>
                         <input type="file" name="resume" id="resumeInput" accept=".pdf,.docx" hidden required>
@@ -466,7 +541,7 @@
             <div class="col-lg-7">
                 <div class="panel">
                     <div class="panel-label">
-                        <span class="panel-title">02 &nbsp;Job Description</span>
+                        <span class="panel-title"><span class="step-badge">02</span> Job Description</span>
                         <span class="panel-meta" id="charCount">0 chars</span>
                     </div>
 
@@ -483,7 +558,7 @@
 
         <div class="action-bar">
             <span class="action-note">
-                <i class="bi bi-lock"></i>
+                <i class="bi bi-shield-lock"></i>
                 Processed securely and stored privately in your history.
             </span>
 
@@ -506,7 +581,7 @@
         localStorage.setItem("resumeai_theme", t);
         themeIcon.className = t === "dark" ? "bi bi-sun" : "bi bi-moon";
     }
-    applyTheme(localStorage.getItem("resumeai_theme") || "light");
+    applyTheme(localStorage.getItem("resumeai_theme") || "dark");
 
     themeToggle.addEventListener("click", () => {
         applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
