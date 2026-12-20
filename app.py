@@ -12,6 +12,12 @@ load_dotenv()
 app = Flask(__name__)
 app.config.from_object(Config)
 
+# Ensure persistent SECRET_KEY & proper HTTPS session cookies on Render
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", app.config.get("SECRET_KEY"))
+app.config["SESSION_COOKIE_SECURE"] = os.environ.get("RENDER") is not None
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
 # Initialize Extensions & SQL Database
 init_db(app)
 
